@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web制作 工程表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface2: #f9fafb;
+    --border: #e8eaee;
+    --border2: #d1d5db;
+    --text-primary: #1a1d23;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --accent: #4f6ef7;
+    --accent-light: #eef1fe;
+    --accent2: #10b981;
+    --accent2-light: #ecfdf5;
+    --danger: #ef4444;
+    --danger-light: #fef2f2;
+    --warning: #f59e0b;
+    --today-line: #ef4444;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.04);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --cell-w: 32px;
+    --row-h: 44px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 13px;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+
+  .app-logo-icon {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 14px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-family: 'Noto Sans JP', sans-serif;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #3d5ce3; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79,110,247,0.3); }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border2);
+  }
+  .btn-secondary:hover { background: var(--surface2); border-color: #9ca3af; }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .btn-danger:hover { background: var(--danger-light); border-color: #fca5a5; }
+
+  .btn-icon {
+    width: 30px; height: 30px;
+    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .btn-icon:hover { background: var(--surface2); }
+
+  .btn-success {
+    background: var(--accent2);
+    color: white;
+  }
+  .btn-success:hover { background: #059669; }
+
+  /* ===== MAIN LAYOUT ===== */
+  .app-main {
+    padding: 20px 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* ===== PROJECT INFO CARD ===== */
+  .project-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .project-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .project-fields {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.2fr 1fr 1fr 0.8fr 1fr;
+    gap: 16px;
+    align-items: end;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--surface2);
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.1);
+    background: white;
+  }
+
+  .field-value {
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--accent-light);
+    color: var(--accent);
+    text-align: center;
+    min-height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .progress-display {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    min-height: 33px;
+  }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 99px;
+    height: 5px;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), #7c9bfa);
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ===== PROJECT SWITCHER ===== */
+  .project-switcher {
+    position: relative;
+    display: inline-block;
+  }
+
+  .project-switcher-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.15s;
+  }
+  .project-switcher-btn:hover { background: white; border-color: var(--accent); color: var(--accent); }
+
+  .project-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    min-width: 220px;
+    z-index: 50;
+    padding: 6px;
+  }
+  .project-dropdown.open { display: block; }
+
+  .project-dropdown-item {
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: all 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .project-dropdown-item:hover { background: var(--surface2); color: var(--text-primary); }
+  .project-dropdown-item.active { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+
+  .project-dropdown-add {
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+
+  /* ===== MASTER SECTION ===== */
+  .masters-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .master-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 18px 20px;
+  }
+
+  .master-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .member-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .color-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .member-name { font-weight: 500; flex: 1; }
+
+  .role-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .member-color-input {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 1px;
+    background: none;
+  }
+
+  .member-name-input, .member-role-select {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    flex: 1;
+  }
+  .member-role-select { flex: 0 0 auto; }
+
+  /* Role master */
+  .role-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .role-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .role-chip-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+
+  .role-chip-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .role-chip-remove {
+    font-size: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+    margin-left: 2px;
+  }
+  .role-chip-remove:hover { color: var(--danger); }
+
+  /* ===== GANTT SECTION ===== */
+  .gantt-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .gantt-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .gantt-view-toggle {
+    display: flex;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .view-toggle-btn {
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.15s;
+  }
+  .view-toggle-btn.active {
+    background: white;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ===== GANTT TABLE ===== */
+  .gantt-wrapper {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .gantt-left {
+    flex-shrink: 0;
+    width: 580px;
+    border-right: 2px solid var(--border);
+    overflow: hidden;
+  }
+
+  .gantt-right {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+  }
+
+  .gantt-head {
+    display: flex;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gantt-left-head {
+    display: grid;
+    grid-template-columns: 36px 40px 1fr 100px 94px 94px 36px;
+    align-items: center;
+    height: 36px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .gantt-th {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    padding: 0 4px;
+    user-select: none;
+  }
+
+  .gantt-body {
+    overflow-y: auto;
+    max-height: 420px;
+  }
+
+  .gantt-body::-webkit-scrollbar { width: 4px; height: 4px; }
+  .gantt-body::-webkit-scrollbar-track { background: transparent; }
+  .gantt-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+  .gantt-row {
+    display: grid;
+    grid-template-columns: 36px 40px 1fr 100px 94px 94px 36px;
+    align-items: center;
+    height: var(--row-h);
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  .gantt-row:hover { background: #fafbff; }
+  .gantt-row.completed { opacity: 0.6; }
+  .gantt-row.completed .task-name { text-decoration: line-through; color: var(--text-muted); }
+
+  .gantt-cell {
+    padding: 0 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .task-no {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .task-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .task-name-input {
+    width: 100%;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: white;
+  }
+  .task-name-input:focus { outline: none; }
+
+  .assignee-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: white;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .assignee-select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 4px;
+    font-size: 11px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: white;
+  }
+  .assignee-select:focus { outline: none; border-color: var(--accent); }
+
+  .date-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 4px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--surface2);
+    cursor: pointer;
+  }
+  .date-input:focus { outline: none; border-color: var(--accent); background: white; }
+
+  .check-box {
+    width: 16px; height: 16px;
+    accent-color: var(--accent2);
+    cursor: pointer;
+  }
+
+  /* ===== GANTT CHART RIGHT SIDE ===== */
+  .gantt-date-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+    user-select: none;
+  }
+
+  .gantt-month-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gantt-month-cell {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    background: var(--surface2);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .gantt-day-row {
+    display: flex;
+  }
+
+  .gantt-day-cell {
+    width: var(--cell-w);
+    flex-shrink: 0;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .gantt-day-cell.weekend { background: #fdf4f4; color: #f87171; }
+  .gantt-day-cell.today { background: #fef3f2; color: var(--today-line); font-weight: 700; }
+
+  .gantt-rows-area {
+    position: relative;
+  }
+
+  .gantt-chart-row {
+    display: flex;
+    height: var(--row-h);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .gantt-chart-row:hover { background: #fafbff; }
+
+  .gantt-chart-cell {
+    width: var(--cell-w);
+    flex-shrink: 0;
+    height: 100%;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .gantt-chart-cell.weekend { background: rgba(248,113,113,0.04); }
+  .gantt-chart-cell.today-col { background: rgba(239,68,68,0.06); }
+
+  /* Gantt Bar */
+  .gantt-bar {
+    position: absolute;
+    height: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 6px;
+    cursor: grab;
+    z-index: 5;
+    transition: box-shadow 0.15s, filter 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    min-width: 4px;
+  }
+  .gantt-bar:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    filter: brightness(1.05);
+  }
+  .gantt-bar.dragging {
+    cursor: grabbing;
+    opacity: 0.85;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .gantt-bar.completed-bar {
+    opacity: 0.45;
+  }
+
+  .gantt-bar-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: white;
+    padding: 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .gantt-bar-handle {
+    position: absolute;
+    width: 8px;
+    top: 0; bottom: 0;
+    cursor: ew-resize;
+    z-index: 6;
+  }
+  .gantt-bar-handle.left { left: 0; border-radius: 6px 0 0 6px; }
+  .gantt-bar-handle.right { right: 0; border-radius: 0 6px 6px 0; }
+
+  /* Today line */
+  .today-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--today-line);
+    z-index: 8;
+    pointer-events: none;
+  }
+  .today-line::before {
+    content: '今日';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--today-line);
+    white-space: nowrap;
+    background: white;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid var(--today-line);
+  }
+
+  /* ===== ADD TASK ROW ===== */
+  .add-task-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+  }
+
+  .add-task-input {
+    flex: 1;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: white;
+  }
+  .add-task-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,110,247,0.1); }
+
+  .add-task-select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: white;
+  }
+
+  /* ===== MODALS ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 24px;
+    width: 400px;
+    max-width: 95vw;
+    animation: modalIn 0.2s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--text-primary);
+  }
+
+  .modal-field {
+    margin-bottom: 14px;
+  }
+
+  .modal-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: block;
+    letter-spacing: 0.05em;
+  }
+
+  .modal-input, .modal-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text-primary);
+    background: var(--surface2);
+  }
+  .modal-input:focus, .modal-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.1);
+    background: white;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text-primary);
+    color: white;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    display: none;
+    animation: toastIn 0.25s ease;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== NAV SCROLL BTNS ===== */
+  .gantt-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  .gantt-right::-webkit-scrollbar { height: 6px; }
+  .gantt-right::-webkit-scrollbar-track { background: transparent; }
+  .gantt-right::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    .gantt-left { width: 480px; }
+    .project-fields { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .masters-row { grid-template-columns: 1fr; }
+    .gantt-left { width: 380px; }
+    .project-fields { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .app-main { padding: 12px; }
+    .gantt-left { width: 300px; }
+    .project-fields { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="app-logo">
+    <div class="app-logo-icon">📊</div>
+    <span>Web制作 工程表</span>
+  </div>
+  <div class="header-actions">
+    <div class="project-switcher" id="projectSwitcher">
+      <button class="project-switcher-btn" onclick="toggleProjectDropdown()">
+        <span>▼</span>
+        <span id="currentProjectName">プロジェクト選択</span>
+      </button>
+      <div class="project-dropdown" id="projectDropdown"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="exportJSON()">⬇ JSON出力</button>
+    <label class="btn btn-secondary" style="cursor:pointer">
+      ⬆ JSON読込<input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+    </label>
+    <button class="btn btn-success" onclick="saveData()">💾 保存</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="app-main">
+
+  <!-- PROJECT INFO -->
+  <div class="project-card">
+    <div class="project-card-header">
+      <span class="section-label">📁 プロジェクト情報</span>
+      <button class="btn btn-secondary" style="font-size:11px" onclick="addProject()">＋ 新規プロジェクト</button>
+    </div>
+    <div class="project-fields">
+      <div class="field-group">
+        <div class="field-label">プロジェクト名</div>
+        <input class="field-input" id="projName" type="text" placeholder="例：〇〇様 Webサイトリニューアル">
+      </div>
+      <div class="field-group">
+        <div class="field-label">クライアント名</div>
+        <input class="field-input" id="projClient" type="text" placeholder="例：〇〇株式会社">
+      </div>
+      <div class="field-group">
+        <div class="field-label">代表担当者</div>
+        <input class="field-input" id="projPm" type="text" placeholder="例：田中">
+      </div>
+      <div class="field-group">
+        <div class="field-label">制作開始日</div>
+        <input class="field-input" id="projStart" type="date">
+      </div>
+      <div class="field-group">
+        <div class="field-label">納期</div>
+        <input class="field-input" id="projEnd" type="date">
+      </div>
+      <div class="field-group">
+        <div class="field-label">制作期間</div>
+        <div class="field-value" id="projDays">—</div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">進捗率</div>
+        <div class="progress-display">
+          <div class="progress-text" id="progressText">0%</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTERS ROW -->
+  <div class="masters-row">
+    <!-- Member Master -->
+    <div class="master-card">
+      <div class="master-card-header">
+        <span class="section-label">👤 担当者マスター</span>
+        <button class="btn btn-primary" style="font-size:11px" onclick="openMemberModal()">＋ 追加</button>
+      </div>
+      <div class="member-list" id="memberList"></div>
+    </div>
+
+    <!-- Role Master -->
+    <div class="master-card">
+      <div class="master-card-header">
+        <span class="section-label">🏷 役割マスター</span>
+        <button class="btn btn-primary" style="font-size:11px" onclick="openRoleModal()">＋ 追加</button>
+      </div>
+      <div class="role-chips" id="roleChips"></div>
+    </div>
+  </div>
+
+  <!-- GANTT -->
+  <div class="gantt-card">
+    <div class="gantt-card-header">
+      <span class="section-label">📅 ガントチャート</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="gantt-nav">
+          <button class="btn-icon" onclick="scrollGantt(-7)" title="前週">◀ 前</button>
+          <button class="btn btn-secondary" style="font-size:11px;padding:4px 10px" onclick="gotoToday()">今日</button>
+          <button class="btn-icon" onclick="scrollGantt(7)" title="次週">次 ▶</button>
+        </div>
+        <div class="gantt-view-toggle">
+          <button class="view-toggle-btn active" id="btnWeek" onclick="setView('week')">週</button>
+          <button class="view-toggle-btn" id="btnMonth" onclick="setView('month')">月</button>
+        </div>
+        <span id="ganttRange" style="font-size:11px;color:var(--text-muted)"></span>
+      </div>
+    </div>
+
+    <div class="gantt-wrapper" id="ganttWrapper">
+      <!-- LEFT: task info -->
+      <div class="gantt-left" id="ganttLeft">
+        <div class="gantt-left-head">
+          <div class="gantt-th" style="text-align:center">✓</div>
+          <div class="gantt-th">#</div>
+          <div class="gantt-th">工程名</div>
+          <div class="gantt-th">担当者</div>
+          <div class="gantt-th">開始日</div>
+          <div class="gantt-th">終了日</div>
+          <div class="gantt-th"></div>
+        </div>
+        <div class="gantt-body" id="ganttLeftBody"></div>
+      </div>
+
+      <!-- RIGHT: chart -->
+      <div class="gantt-right" id="ganttRight">
+        <div class="gantt-date-head" id="ganttDateHead"></div>
+        <div class="gantt-rows-area" id="ganttRowsArea">
+          <div class="today-line" id="todayLine" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-task-row">
+      <input class="add-task-input" id="newTaskName" placeholder="工程名を入力して追加..." type="text" onkeydown="if(event.key==='Enter')addTask()">
+      <select class="add-task-select" id="newTaskAssignee"></select>
+      <input class="add-task-input" id="newTaskStart" type="date" style="flex:0 0 130px">
+      <input class="add-task-input" id="newTaskEnd" type="date" style="flex:0 0 130px">
+      <button class="btn btn-primary" onclick="addTask()">＋ 追加</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal">
+    <div class="modal-title" id="memberModalTitle">担当者を追加</div>
+    <div class="modal-field">
+      <label class="modal-label">名前</label>
+      <input class="modal-input" id="mName" type="text" placeholder="例：田中">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">役割</label>
+      <select class="modal-select" id="mRole"></select>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">表示色</label>
+      <input class="modal-input" id="mColor" type="color" style="height:40px;padding:4px">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeMemberModal()">キャンセル</button>
+      <button class="btn btn-primary" onclick="saveMember()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="roleModal">
+  <div class="modal">
+    <div class="modal-title">役割を追加</div>
+    <div class="modal-field">
+      <label class="modal-label">役割名</label>
+      <input class="modal-input" id="rName" type="text" placeholder="例：デザイナー">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">表示色</label>
+      <input class="modal-input" id="rColor" type="color" style="height:40px;padding:4px">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="document.getElementById('roleModal').classList.remove('open')">キャンセル</button>
+      <button class="btn btn-primary" onclick="saveRole()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== STATE ======
+let state = {
+  currentProjectId: null,
+  projects: [],
+  ganttOffset: 0, // days from today
+  cellWidth: 32,
+  viewMode: 'week', // 'week' | 'month'
+  visibleDays: 42,
+};
+
+let editingMemberId = null;
+
+// ====== DEFAULT DATA ======
+function getDefaultData() {
+  const today = new Date();
+  const fmt = d => d.toISOString().slice(0, 10);
+  const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+
+  return {
+    id: uid(),
+    name: 'WebサイトリニューアルA社',
+    client: '〇〇株式会社',
+    pm: '藤原',
+    startDate: fmt(add(today, -14)),
+    endDate: fmt(add(today, 75)),
+    roles: [
+      { id: uid(), name: 'ディレクター', color: '#4f6ef7' },
+      { id: uid(), name: 'デザイナー',   color: '#10b981' },
+      { id: uid(), name: 'コーダー',     color: '#f59e0b' },
+      { id: uid(), name: 'クライアント', color: '#6366f1' },
+    ],
+    members: [
+      { id: uid(), name: '藤原',   roleId: null, color: '#4f6ef7' },
+      { id: uid(), name: '田中',   roleId: null, color: '#10b981' },
+      { id: uid(), name: 'クライアント', roleId: null, color: '#6366f1' },
+    ],
+    tasks: [],
+  };
+}
+
+function buildDefaultTasks(proj) {
+  const today = new Date();
+  const fmt = d => d.toISOString().slice(0, 10);
+  const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const s = new Date(proj.startDate);
+
+  const m0 = proj.members[0]?.id;
+  const m1 = proj.members[1]?.id;
+  const m2 = proj.members[2]?.id;
+
+  const defs = [
+    ['キックオフ・ヒアリング',    m0, 0, 2],
+    ['要件定義・サイトマップ作成', m0, 2, 8],
+    ['サイトマップ確認',          m2, 9, 11],
+    ['WF作成',                    m1, 11, 18],
+    ['WF確認',                    m2, 18, 21],
+    ['TOPデザイン作成',           m1, 21, 30],
+    ['TOPデザイン確認',           m2, 31, 33],
+    ['下層デザイン作成',          m1, 33, 45],
+    ['下層デザイン確認',          m2, 46, 48],
+    ['コーディング',              m0, 48, 65],
+    ['STG確認',                   m2, 65, 68],
+    ['修正対応',                  m0, 68, 73],
+    ['公開準備',                  m0, 73, 76],
+    ['公開',                      m0, 76, 77],
+  ];
+
+  const colors = ['#4f6ef7','#10b981','#f59e0b','#6366f1','#ec4899','#14b8a6','#8b5cf6','#f97316'];
+
+  return defs.map(([name, memberId, os, oe], i) => ({
+    id: uid(),
+    name,
+    memberId: memberId || m0,
+    startDate: fmt(add(s, os)),
+    endDate: fmt(add(s, oe)),
+    completed: i < 3,
+  }));
+}
+
+// ====== UTILS ======
+function uid() {
+  return Math.random().toString(36).slice(2, 10);
+}
+
+function parseDate(str) {
+  if (!str) return null;
+  const [y, m, d] = str.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function fmtDate(d) {
+  if (!d) return '';
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function daysBetween(a, b) {
+  return Math.round((b - a) / 86400000);
+}
+
+function currentProject() {
+  return state.projects.find(p => p.id === state.currentProjectId);
+}
+
+function getMember(proj, id) {
+  return proj.members.find(m => m.id === id);
+}
+
+function getRole(proj, id) {
+  return proj.roles.find(r => r.id === id);
+}
+
+function getMemberColor(proj, memberId) {
+  const m = getMember(proj, memberId);
+  return m ? m.color : '#9ca3af';
+}
+
+function showToast(msg, duration = 2000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', duration);
+}
+
+// ====== INIT ======
+window.onload = () => {
+  loadFromStorage();
+  if (state.projects.length === 0) {
+    const proj = getDefaultData();
+    proj.tasks = buildDefaultTasks(proj);
+    state.projects.push(proj);
+    state.currentProjectId = proj.id;
+  }
+
+  // Set ganttOffset so today is visible
+  state.ganttOffset = -7;
+
+  render();
+};
+
+// ====== STORAGE ======
+function saveData() {
+  localStorage.setItem('gantt_state', JSON.stringify({
+    currentProjectId: state.currentProjectId,
+    projects: state.projects,
+  }));
+  showToast('💾 保存しました');
+}
+
+function loadFromStorage() {
+  const raw = localStorage.getItem('gantt_state');
+  if (raw) {
+    try {
+      const d = JSON.parse(raw);
+      state.projects = d.projects || [];
+      state.currentProjectId = d.currentProjectId || null;
+    } catch(e) {}
+  }
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify({
+    currentProjectId: state.currentProjectId,
+    projects: state.projects,
+  }, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gantt_data.json';
+  a.click();
+  showToast('⬇ JSONを出力しました');
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const d = JSON.parse(ev.target.result);
+      state.projects = d.projects || [];
+      state.currentProjectId = d.currentProjectId || (state.projects[0]?.id);
+      render();
+      showToast('⬆ 読み込みました');
+    } catch(err) {
+      showToast('❌ JSONの形式が正しくありません');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ====== RENDER ======
+function render() {
+  renderProjectDropdown();
+  const proj = currentProject();
+  if (!proj) return;
+
+  // Fix role IDs in members
+  proj.members.forEach(m => {
+    if (!m.roleId) {
+      const r = proj.roles.find(r => r.name === 'ディレクター');
+      m.roleId = r?.id || proj.roles[0]?.id;
+    }
+  });
+
+  renderProjectInfo(proj);
+  renderMembers(proj);
+  renderRoles(proj);
+  renderGantt(proj);
+  renderAddTaskDropdown(proj);
+  updateProgress(proj);
+}
+
+function renderProjectInfo(proj) {
+  document.getElementById('projName').value = proj.name || '';
+  document.getElementById('projClient').value = proj.client || '';
+  document.getElementById('projPm').value = proj.pm || '';
+  document.getElementById('projStart').value = proj.startDate || '';
+  document.getElementById('projEnd').value = proj.endDate || '';
+
+  // Days
+  if (proj.startDate && proj.endDate) {
+    const d = daysBetween(parseDate(proj.startDate), parseDate(proj.endDate));
+    document.getElementById('projDays').textContent = d + '日間';
+  }
+
+  document.getElementById('currentProjectName').textContent = proj.name || 'プロジェクト';
+}
+
+function updateProgress(proj) {
+  const total = proj.tasks.length;
+  const done = proj.tasks.filter(t => t.completed).length;
+  const pct = total === 0 ? 0 : Math.round(done / total * 100);
+  document.getElementById('progressText').textContent = `${pct}% (${done}/${total}工程)`;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// ====== PROJECT DROPDOWN ======
+function renderProjectDropdown() {
+  const dd = document.getElementById('projectDropdown');
+  dd.innerHTML = state.projects.map(p => `
+    <div class="project-dropdown-item ${p.id === state.currentProjectId ? 'active' : ''}"
+         onclick="switchProject('${p.id}')">
+      <span>${p.name || '無名プロジェクト'}</span>
+      ${state.projects.length > 1 ? `<span onclick="deleteProject('${p.id}',event)" style="color:#9ca3af;font-size:14px;cursor:pointer" title="削除">×</span>` : ''}
+    </div>
+  `).join('') + `<div class="project-dropdown-add">
+    <div class="project-dropdown-item" onclick="addProject()">＋ 新規プロジェクト</div>
+  </div>`;
+}
+
+function toggleProjectDropdown() {
+  document.getElementById('projectDropdown').classList.toggle('open');
+}
+
+document.addEventListener('click', e => {
+  if (!document.getElementById('projectSwitcher').contains(e.target)) {
+    document.getElementById('projectDropdown').classList.remove('open');
+  }
+});
+
+function switchProject(id) {
+  state.currentProjectId = id;
+  document.getElementById('projectDropdown').classList.remove('open');
+  render();
+}
+
+function addProject() {
+  const proj = getDefaultData();
+  proj.name = '新規プロジェクト';
+  proj.tasks = buildDefaultTasks(proj);
+  state.projects.push(proj);
+  state.currentProjectId = proj.id;
+  document.getElementById('projectDropdown').classList.remove('open');
+  render();
+}
+
+function deleteProject(id, e) {
+  e.stopPropagation();
+  if (!confirm('このプロジェクトを削除しますか？')) return;
+  state.projects = state.projects.filter(p => p.id !== id);
+  if (state.currentProjectId === id) {
+    state.currentProjectId = state.projects[0]?.id || null;
+  }
+  render();
+}
+
+// ====== MEMBERS ======
+function renderMembers(proj) {
+  const el = document.getElementById('memberList');
+  el.innerHTML = proj.members.map(m => {
+    const role = getRole(proj, m.roleId);
+    return `<div class="member-item">
+      <div class="color-dot" style="background:${m.color}"></div>
+      <span class="member-name">${m.name}</span>
+      <span class="role-badge">${role?.name || '—'}</span>
+      <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="openMemberModal('${m.id}')">編集</button>
+      <button class="btn-danger btn" onclick="deleteMember('${m.id}')">×</button>
+    </div>`;
+  }).join('');
+}
+
+function deleteMember(id) {
+  const proj = currentProject();
+  proj.members = proj.members.filter(m => m.id !== id);
+  render();
+}
+
+function openMemberModal(editId = null) {
+  editingMemberId = editId;
+  const proj = currentProject();
+  const rSel = document.getElementById('mRole');
+  rSel.innerHTML = proj.roles.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+
+  if (editId) {
+    const m = getMember(proj, editId);
+    document.getElementById('memberModalTitle').textContent = '担当者を編集';
+    document.getElementById('mName').value = m.name;
+    document.getElementById('mColor').value = m.color;
+    rSel.value = m.roleId || proj.roles[0]?.id;
+  } else {
+    document.getElementById('memberModalTitle').textContent = '担当者を追加';
+    document.getElementById('mName').value = '';
+    document.getElementById('mColor').value = '#4f6ef7';
+  }
+
+  document.getElementById('memberModal').classList.add('open');
+}
+
+function closeMemberModal() {
+  document.getElementById('memberModal').classList.remove('open');
+  editingMemberId = null;
+}
+
+function saveMember() {
+  const proj = currentProject();
+  const name = document.getElementById('mName').value.trim();
+  const roleId = document.getElementById('mRole').value;
+  const color = document.getElementById('mColor').value;
+  if (!name) return;
+
+  if (editingMemberId) {
+    const m = getMember(proj, editingMemberId);
+    m.name = name; m.roleId = roleId; m.color = color;
+  } else {
+    proj.members.push({ id: uid(), name, roleId, color });
+  }
+
+  closeMemberModal();
+  render();
+}
+
+// ====== ROLES ======
+function renderRoles(proj) {
+  const el = document.getElementById('roleChips');
+  el.innerHTML = proj.roles.map(r => `
+    <div class="role-chip">
+      <div class="role-chip-dot" style="background:${r.color}"></div>
+      <span class="role-chip-label">${r.name}</span>
+      <span class="role-chip-remove" onclick="deleteRole('${r.id}')">×</span>
+    </div>
+  `).join('');
+}
+
+function openRoleModal() {
+  document.getElementById('rName').value = '';
+  document.getElementById('rColor').value = '#4f6ef7';
+  document.getElementById('roleModal').classList.add('open');
+}
+
+function saveRole() {
+  const proj = currentProject();
+  const name = document.getElementById('rName').value.trim();
+  const color = document.getElementById('rColor').value;
+  if (!name) return;
+  proj.roles.push({ id: uid(), name, color });
+  document.getElementById('roleModal').classList.remove('open');
+  render();
+}
+
+function deleteRole(id) {
+  const proj = currentProject();
+  proj.roles = proj.roles.filter(r => r.id !== id);
+  render();
+}
+
+// ====== PROJECT FIELDS ======
+['projName','projClient','projPm','projStart','projEnd'].forEach(id => {
+  document.getElementById(id).addEventListener('change', e => {
+    const proj = currentProject();
+    if (!proj) return;
+    const map = { projName:'name', projClient:'client', projPm:'pm', projStart:'startDate', projEnd:'endDate' };
+    proj[map[id]] = e.target.value;
+    if (id === 'projStart' || id === 'projEnd') renderProjectInfo(proj);
+    else if (id === 'projName') document.getElementById('currentProjectName').textContent = e.target.value;
+  });
+});
+
+// ====== GANTT VIEW ======
+function setView(mode) {
+  state.viewMode = mode;
+  document.getElementById('btnWeek').classList.toggle('active', mode === 'week');
+  document.getElementById('btnMonth').classList.toggle('active', mode === 'month');
+  state.cellWidth = mode === 'week' ? 32 : 20;
+  state.visibleDays = mode === 'week' ? 42 : 90;
+  document.documentElement.style.setProperty('--cell-w', state.cellWidth + 'px');
+  renderGantt(currentProject());
+}
+
+function scrollGantt(days) {
+  state.ganttOffset += days;
+  renderGantt(currentProject());
+}
+
+function gotoToday() {
+  state.ganttOffset = -7;
+  renderGantt(currentProject());
+}
+
+// ====== GANTT RENDER ======
+function renderGantt(proj) {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const startD = new Date(today);
+  startD.setDate(startD.getDate() + state.ganttOffset);
+  const days = state.visibleDays;
+
+  // Update range display
+  document.getElementById('ganttRange').textContent =
+    fmtDate(startD).replace(/-/g,'/') + ' 〜 ' +
+    (() => { const e = new Date(startD); e.setDate(e.getDate()+days-1); return fmtDate(e).replace(/-/g,'/'); })();
+
+  // Build date list
+  const dates = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date(startD);
+    d.setDate(d.getDate() + i);
+    dates.push(d);
+  }
+
+  // Build header
+  renderGanttHeader(dates, today);
+
+  // Render left body
+  const leftBody = document.getElementById('ganttLeftBody');
+  leftBody.innerHTML = '';
+
+  const rowsArea = document.getElementById('ganttRowsArea');
+  // Clear old rows but keep today line
+  const todayLine = document.getElementById('todayLine');
+  rowsArea.innerHTML = '';
+  rowsArea.appendChild(todayLine);
+
+  proj.tasks.forEach((task, idx) => {
+    // Left row
+    const row = document.createElement('div');
+    row.className = 'gantt-row' + (task.completed ? ' completed' : '');
+    row.dataset.taskId = task.id;
+
+    const member = getMember(proj, task.memberId);
+    const color = getMemberColor(proj, task.memberId);
+
+    row.innerHTML = `
+      <div class="gantt-cell" style="text-align:center">
+        <input type="checkbox" class="check-box" ${task.completed ? 'checked' : ''}
+          onchange="toggleTask('${task.id}', this.checked)">
+      </div>
+      <div class="gantt-cell task-no">${idx+1}</div>
+      <div class="gantt-cell" ondblclick="editTaskName(this, '${task.id}')">
+        <span class="task-name" id="tname-${task.id}">${task.name}</span>
+      </div>
+      <div class="gantt-cell">
+        <div class="assignee-badge" style="background:${color};font-size:10px;padding:2px 6px">
+          ${member?.name || '—'}
+        </div>
+      </div>
+      <div class="gantt-cell">
+        <input type="date" class="date-input" value="${task.startDate || ''}"
+          onchange="updateTaskDate('${task.id}','startDate',this.value)">
+      </div>
+      <div class="gantt-cell">
+        <input type="date" class="date-input" value="${task.endDate || ''}"
+          onchange="updateTaskDate('${task.id}','endDate',this.value)">
+      </div>
+      <div class="gantt-cell" style="text-align:center">
+        <button class="btn-danger btn" onclick="deleteTask('${task.id}')">×</button>
+      </div>
+    `;
+    leftBody.appendChild(row);
+
+    // Right chart row
+    const chartRow = document.createElement('div');
+    chartRow.className = 'gantt-chart-row';
+    chartRow.dataset.taskId = task.id;
+
+    dates.forEach((d, di) => {
+      const cell = document.createElement('div');
+      const dow = d.getDay();
+      cell.className = 'gantt-chart-cell' +
+        (dow === 0 || dow === 6 ? ' weekend' : '') +
+        (d.getTime() === today.getTime() ? ' today-col' : '');
+      chartRow.appendChild(cell);
+    });
+
+    // Add gantt bar
+    const bar = createGanttBar(task, proj, dates, startD);
+    if (bar) chartRow.appendChild(bar);
+
+    rowsArea.appendChild(chartRow);
+  });
+
+  // Today line
+  const todayOffset = daysBetween(startD, today);
+  if (todayOffset >= 0 && todayOffset < days) {
+    todayLine.style.display = 'block';
+    todayLine.style.left = (todayOffset * state.cellWidth + state.cellWidth / 2) + 'px';
+  } else {
+    todayLine.style.display = 'none';
+  }
+
+  // Sync scroll
+  syncScroll();
+}
+
+function renderGanttHeader(dates, today) {
+  const head = document.getElementById('ganttDateHead');
+  head.innerHTML = '';
+
+  // Month row
+  const monthRow = document.createElement('div');
+  monthRow.className = 'gantt-month-row';
+
+  let prevMonth = -1, monthStart = 0;
+  dates.forEach((d, i) => {
+    if (d.getMonth() !== prevMonth) {
+      if (prevMonth !== -1) {
+        const span = i - monthStart;
+        const cell = document.createElement('div');
+        cell.className = 'gantt-month-cell';
+        cell.style.width = (span * state.cellWidth) + 'px';
+        cell.style.minWidth = (span * state.cellWidth) + 'px';
+        cell.textContent = (dates[monthStart].getMonth()+1) + '月';
+        monthRow.appendChild(cell);
+      }
+      prevMonth = d.getMonth();
+      monthStart = i;
+    }
+  });
+  // Last group
+  const span = dates.length - monthStart;
+  const cell = document.createElement('div');
+  cell.className = 'gantt-month-cell';
+  cell.style.width = (span * state.cellWidth) + 'px';
+  cell.style.minWidth = (span * state.cellWidth) + 'px';
+  cell.textContent = (dates[monthStart].getMonth()+1) + '月';
+  monthRow.appendChild(cell);
+  head.appendChild(monthRow);
+
+  // Day row
+  const dayRow = document.createElement('div');
+  dayRow.className = 'gantt-day-row';
+  dates.forEach(d => {
+    const dc = document.createElement('div');
+    const dow = d.getDay();
+    dc.className = 'gantt-day-cell' +
+      (dow === 0 || dow === 6 ? ' weekend' : '') +
+      (d.getTime() === today.getTime() ? ' today' : '');
+    dc.textContent = d.getDate();
+    dayRow.appendChild(dc);
+  });
+  head.appendChild(dayRow);
+}
+
+function createGanttBar(task, proj, dates, startD) {
+  if (!task.startDate || !task.endDate) return null;
+  const ts = parseDate(task.startDate);
+  const te = parseDate(task.endDate);
+  if (!ts || !te) return null;
+
+  const offsetStart = daysBetween(startD, ts);
+  const dur = daysBetween(ts, te) + 1;
+
+  const bar = document.createElement('div');
+  bar.className = 'gantt-bar' + (task.completed ? ' completed-bar' : '');
+  bar.style.left = (offsetStart * state.cellWidth) + 'px';
+  bar.style.width = Math.max(4, dur * state.cellWidth - 2) + 'px';
+  bar.style.background = getMemberColor(proj, task.memberId);
+
+  const lh = document.createElement('div');
+  lh.className = 'gantt-bar-handle left';
+  bar.appendChild(lh);
+
+  const label = document.createElement('div');
+  label.className = 'gantt-bar-label';
+  label.textContent = task.name;
+  bar.appendChild(label);
+
+  const rh = document.createElement('div');
+  rh.className = 'gantt-bar-handle right';
+  bar.appendChild(rh);
+
+  setupBarDrag(bar, task, proj, startD, lh, rh);
+
+  return bar;
+}
+
+// ====== DRAG ======
+function setupBarDrag(bar, task, proj, startD, lh, rh) {
+  let dragType = null; // 'move'|'left'|'right'
+  let startX = 0;
+  let origStart, origEnd;
+
+  function onMouseDown(e, type) {
+    e.preventDefault();
+    e.stopPropagation();
+    dragType = type;
+    startX = e.clientX;
+    origStart = parseDate(task.startDate);
+    origEnd = parseDate(task.endDate);
+    bar.classList.add('dragging');
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+  }
+
+  bar.addEventListener('mousedown', e => {
+    if (e.target === lh || e.target === rh) return;
+    onMouseDown(e, 'move');
+  });
+  lh.addEventListener('mousedown', e => onMouseDown(e, 'left'));
+  rh.addEventListener('mousedown', e => onMouseDown(e, 'right'));
+
+  // Touch
+  bar.addEventListener('touchstart', e => {
+    if (e.target === lh || e.target === rh) return;
+    startX = e.touches[0].clientX;
+    origStart = parseDate(task.startDate);
+    origEnd = parseDate(task.endDate);
+    dragType = 'move';
+    bar.classList.add('dragging');
+  }, {passive: true});
+  lh.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX; origStart = parseDate(task.startDate); origEnd = parseDate(task.endDate);
+    dragType = 'left'; bar.classList.add('dragging');
+  }, {passive: true});
+  rh.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX; origStart = parseDate(task.startDate); origEnd = parseDate(task.endDate);
+    dragType = 'right'; bar.classList.add('dragging');
+  }, {passive: true});
+
+  document.addEventListener('touchmove', e => {
+    if (!dragType || !bar.classList.contains('dragging')) return;
+    applyDrag(e.touches[0].clientX);
+  }, {passive: true});
+  document.addEventListener('touchend', () => {
+    if (!dragType) return;
+    bar.classList.remove('dragging');
+    dragType = null;
+    render();
+  });
+
+  function onMouseMove(e) {
+    applyDrag(e.clientX);
+  }
+
+  function applyDrag(cx) {
+    const dx = cx - startX;
+    const dayDelta = Math.round(dx / state.cellWidth);
+    if (dayDelta === 0) return;
+
+    let ns = new Date(origStart);
+    let ne = new Date(origEnd);
+
+    if (dragType === 'move') {
+      ns.setDate(ns.getDate() + dayDelta);
+      ne.setDate(ne.getDate() + dayDelta);
+    } else if (dragType === 'left') {
+      ns.setDate(ns.getDate() + dayDelta);
+      if (ns >= ne) ns = new Date(ne);
+    } else {
+      ne.setDate(ne.getDate() + dayDelta);
+      if (ne <= ns) ne = new Date(ns);
+    }
+
+    task.startDate = fmtDate(ns);
+    task.endDate = fmtDate(ne);
+
+    // Update bar position live
+    const offsetStart = daysBetween(startD, ns);
+    const dur = daysBetween(ns, ne) + 1;
+    bar.style.left = (offsetStart * state.cellWidth) + 'px';
+    bar.style.width = Math.max(4, dur * state.cellWidth - 2) + 'px';
+
+    // Update left table inputs
+    const leftRow = document.querySelector(`.gantt-row[data-task-id="${task.id}"]`);
+    if (leftRow) {
+      const inputs = leftRow.querySelectorAll('.date-input');
+      if (inputs[0]) inputs[0].value = task.startDate;
+      if (inputs[1]) inputs[1].value = task.endDate;
+    }
+  }
+
+  function onMouseUp() {
+    bar.classList.remove('dragging');
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mouseup', onMouseUp);
+    dragType = null;
+    // Re-render to sync fully
+    renderGantt(currentProject());
+  }
+}
+
+// ====== SYNC SCROLL (left & right body heights) ======
+function syncScroll() {
+  const leftBody = document.getElementById('ganttLeftBody');
+  const rowsArea = document.getElementById('ganttRowsArea');
+  const rightDiv = document.getElementById('ganttRight');
+
+  leftBody.onscroll = () => {
+    rightDiv.scrollTop = leftBody.scrollTop;
+  };
+  rightDiv.onscroll = () => {
+    leftBody.scrollTop = rightDiv.scrollTop;
+  };
+}
+
+// ====== TASK OPERATIONS ======
+function toggleTask(id, val) {
+  const proj = currentProject();
+  const t = proj.tasks.find(t => t.id === id);
+  if (t) t.completed = val;
+  updateProgress(proj);
+  const row = document.querySelector(`.gantt-row[data-task-id="${id}"]`);
+  if (row) row.className = 'gantt-row' + (val ? ' completed' : '');
+  const bar = document.querySelector(`.gantt-chart-row[data-task-id="${id}"] .gantt-bar`);
+  if (bar) bar.classList.toggle('completed-bar', val);
+}
+
+function updateTaskDate(id, field, value) {
+  const proj = currentProject();
+  const t = proj.tasks.find(t => t.id === id);
+  if (t) {
+    t[field] = value;
+    renderGantt(proj);
+  }
+}
+
+function editTaskName(cell, id) {
+  const span = document.getElementById('tname-' + id);
+  if (!span) return;
+  const cur = span.textContent;
+  const inp = document.createElement('input');
+  inp.className = 'task-name-input';
+  inp.value = cur;
+  cell.replaceChild(inp, span);
+  inp.focus();
+  inp.select();
+
+  const save = () => {
+    const proj = currentProject();
+    const t = proj.tasks.find(t => t.id === id);
+    if (t) t.name = inp.value || t.name;
+    renderGantt(proj);
+  };
+  inp.onblur = save;
+  inp.onkeydown = e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') { inp.value = cur; save(); } };
+}
+
+function deleteTask(id) {
+  const proj = currentProject();
+  proj.tasks = proj.tasks.filter(t => t.id !== id);
+  render();
+}
+
+function renderAddTaskDropdown(proj) {
+  const sel = document.getElementById('newTaskAssignee');
+  sel.innerHTML = proj.members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+
+  // Set default dates
+  const today = new Date();
+  document.getElementById('newTaskStart').value = fmtDate(today);
+  const end = new Date(today); end.setDate(end.getDate() + 7);
+  document.getElementById('newTaskEnd').value = fmtDate(end);
+}
+
+function addTask() {
+  const proj = currentProject();
+  const name = document.getElementById('newTaskName').value.trim();
+  if (!name) return;
+
+  proj.tasks.push({
+    id: uid(),
+    name,
+    memberId: document.getElementById('newTaskAssignee').value,
+    startDate: document.getElementById('newTaskStart').value,
+    endDate: document.getElementById('newTaskEnd').value,
+    completed: false,
+  });
+
+  document.getElementById('newTaskName').value = '';
+  render();
+  showToast('✅ 工程を追加しました');
+}
+</script>
+</body>
+</html>
